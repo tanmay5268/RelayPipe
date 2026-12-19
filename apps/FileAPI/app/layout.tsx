@@ -1,33 +1,30 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./home.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { MotionConfig } from "framer-motion";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { cn } from "@/lib/utils";
 import { ToastProvider } from "@/components/ui/toast-context";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const geistMono = localFont({ src: "./fonts/GeistMonoVF.woff", variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "RelayPipe — Watch your files move through a live pipeline",
+  title: "RelayPipe — File processing for apps",
   description:
-    "Upload a file and watch it flow through a real processing pipeline — queued, processed, delivered, live on screen. No black boxes, no guessing.",
+    "Route JPEG, PNG, WEBP and PDF uploads through a tracked processing pipeline, with job status and outputs in the workspace and API.",
+  openGraph: {
+    title: "RelayPipe — File processing for apps",
+    description: "Process file uploads through a tracked pipeline in the workspace or over HTTP.",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: "RelayPipe — File processing for apps", description: "Process file uploads through a tracked pipeline in the workspace or over HTTP." },
+  other: {
+    "page-type": "software",
+    "site-kind": "software",
+  },
 };
 
 export default function RootLayout({
@@ -38,11 +35,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-type="software"
+      data-radius="sharp"
+      data-buttons="solid"
+      data-motion=""
       className={cn(
         "dark",
-        spaceGrotesk.variable,
-        inter.variable,
-        jetbrainsMono.variable,
+        manrope.variable,
+        geistMono.variable,
       )}
     >
       <body className="font-sans">

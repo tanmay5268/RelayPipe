@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3000/",
+ "root": null,
+ "kind": "software",
+ "category": "file processing pipeline",
+ "primary": "Try RelayPipe",
+ "rounds": 3,
+ "start": "2026-11-18T15:24:57.994Z",
+ "by": "gate.mjs --start"
+}
