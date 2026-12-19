@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./home.css";
+import { cn } from "@/lib/utils";
 import { ClerkProvider } from "@clerk/nextjs";
 import { MotionConfig } from "framer-motion";
 import { Manrope } from "next/font/google";
 import localFont from "next/font/local";
-import { cn } from "@/lib/utils";
 import { ToastProvider } from "@/components/ui/toast-context";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -29,23 +29,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html
       lang="en"
       data-type="software"
-      data-radius="sharp"
+      data-radius="soft"
       data-buttons="solid"
-      data-motion=""
+      data-motion="standard"
       className={cn(
         "dark",
         manrope.variable,
         geistMono.variable,
       )}
     >
-      <body className="font-sans">
+      <body className="font-sans antialiased">
         <ToastProvider>
           <ClerkProvider>
             <MotionConfig reducedMotion="user">{children}</MotionConfig>

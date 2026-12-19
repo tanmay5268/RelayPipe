@@ -1,3 +1,4 @@
+/*! tailwindcss v4.3.3 - MIT license */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -72,7 +73,7 @@
     --primary: oklch(0.71 0.16 55);
     --primary-foreground: oklch(0.18 0.04 45);
     --secondary: oklch(0.24 0.01 65);
-    --secondary-foreground: oklch(0.955 0.008 85);
+    --secondary-foreground: oklch(0.7 0.015 80);
     --muted: oklch(0.24 0.01 65);
     --muted-foreground: oklch(0.7 0.015 80);
     --accent: oklch(0.26 0.015 65);
@@ -86,7 +87,6 @@
     --chart-3: oklch(0.65 0.08 45);
     --chart-4: oklch(0.6 0.02 85);
     --chart-5: oklch(0.5 0.05 300);
-    --radius: 0.75rem;
     --sidebar: oklch(0.2 0.01 65);
     --sidebar-foreground: oklch(0.955 0.008 85);
     --sidebar-primary: oklch(0.71 0.16 55);

@@ -26,14 +26,14 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300   ",
         scrolled
           ? "border-b border-border/80 bg-background/80 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#top" className="rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+        <a href="#top" className="rounded-md   ">
           <LogoMark />
         </a>
 
@@ -42,7 +42,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&&:hover]:text-foreground"
             >
               {link.label}
             </a>
@@ -60,7 +60,7 @@ export default function Navbar() {
             />
           ) : (
             <SignUpButton mode="modal">
-              <button className="group inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--primary)_70%,transparent)] transition-all duration-200 hover:bg-primary/90 hover:shadow-[0_10px_28px_-10px_color-mix(in_oklch,var(--primary)_85%,transparent)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+              <button className="group inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_-12px_color-mix(in_oklch,var(--primary)_70%,transparent)] transition-all duration-200 hover:bg-primary/90    ">
                 Sign in
                 <ArrowRight
                   weight="bold"

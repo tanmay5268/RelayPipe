@@ -237,7 +237,9 @@ function JobCard({ job }: { job: PipelineJob }) {
   const thumb = job.outputs.find((o) => o.outputType === "thumb");
 
   return (
-    <div className="group rounded-2xl border border-border bg-card/60 p-5 transition-all duration-300 hover:border-primary/40 hover:shadow-[0_16px_40px_-20px_color-mix(in_oklch,var(--primary)_30%,transparent)] sm:p-6">
+    <div
+      className="group rounded-2xl border border-border bg-card/60 p-5 transition-all duration-300 hover:border-primary/40 hover:shadow-[0_16px_40px_-20px_color-mix(in_oklch,var(--primary)_30%,transparent)]     "
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background/80 text-primary">
@@ -247,7 +249,7 @@ function JobCard({ job }: { job: PipelineJob }) {
             <p className="truncate font-display text-base font-semibold tracking-tight">
               {job.filename}
             </p>
-            <p className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
+            <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
               {shortId(job.id)} · {formatBytes(job.size)} · {job.jobType}
             </p>
           </div>
@@ -276,7 +278,7 @@ function JobCard({ job }: { job: PipelineJob }) {
               alt={`${job.filename} thumbnail`}
               width={48}
               height={48}
-              className="h-12 w-12 rounded-lg border border-border object-cover"
+              className="h-12 w-12 rounded-lg border-border object-cover"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
@@ -288,7 +290,7 @@ function JobCard({ job }: { job: PipelineJob }) {
               href={output.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/60 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background/60 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground     "
             >
               <FileText className="size-3.5 text-primary" />
               {output.outputType}
@@ -298,7 +300,7 @@ function JobCard({ job }: { job: PipelineJob }) {
         </div>
       )}
 
-      <div className="mt-5 flex items-center gap-2 border-t border-border pt-3.5 font-mono text-[11px] text-muted-foreground">
+      <div className="mt-5 flex items-center gap-2 border-t border-border pt-3.5 font-mono text-[11px] text-muted-foreground   ">
         <span className={cn("size-1.5 rounded-full", meta.dot)} />
         {job.status === "done" ? (
           <span>
@@ -402,25 +404,27 @@ export default function PipelineMonitor({ initialJobs }: { initialJobs: Pipeline
   ];
 
   return (
-    <section className="mx-auto max-w-4xl px-4 pb-24 sm:px-6">
+    <section
+      className="mx-auto max-w-4xl px-4 pb-24 sm:px-6   "
+    >
       {/* page heading */}
       <div className="text-center">
-        <p className="flex items-center justify-center gap-2.5 font-mono text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+        <p className="flex items-center justify-center gap-2.5 font-mono text-xs font-semibold tracking-[0.2em] text-primary uppercase   ">
           <span className="h-px w-8 bg-primary/60" />
           Live pipeline
           <span className="h-px w-8 bg-primary/60" />
         </p>
-        <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+        <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl   ">
           Your files,{" "}
-          <span className="bg-gradient-to-r from-primary to-[#FFB45C] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
             in motion.
           </span>
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg   ">
           Real job state from the pipeline — refreshed every few seconds, with
           every event you upload logged here.
         </p>
-        <div className="mt-5 flex items-center justify-center gap-3 font-mono text-[11px] text-muted-foreground">
+        <div className="mt-5 flex items-center justify-center gap-3 font-mono text-[11px] text-muted-foreground   ">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold tracking-widest text-emerald-400 uppercase">
             <span
               className={cn(
@@ -436,11 +440,11 @@ export default function PipelineMonitor({ initialJobs }: { initialJobs: Pipeline
       </div>
 
       {/* stats */}
-      <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4   ">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl border border-border bg-card/60 px-4 py-4 text-center"
+            className="rounded-xl border border-border bg-card/60 px-4 py-4 text-center   "
           >
             <p className={cn("font-display text-2xl font-semibold tracking-tight sm:text-3xl", stat.accent)}>
               {stat.value}
@@ -453,7 +457,7 @@ export default function PipelineMonitor({ initialJobs }: { initialJobs: Pipeline
       </div>
 
       {/* real event console */}
-      <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-black/45 shadow-2xl shadow-black/40">
+      <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-black/45 shadow-2xl shadow-black/40   ">
         <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
           <div className="flex items-center gap-2.5">
             <TerminalWindow className="size-3.5 text-primary" />
@@ -465,7 +469,7 @@ export default function PipelineMonitor({ initialJobs }: { initialJobs: Pipeline
             {log.length} events
           </span>
         </div>
-        <div className="flex h-44 flex-col gap-1 overflow-y-auto px-4 py-3 sm:px-5">
+        <div className="flex h-44 flex-col gap-1 overflow-y-auto px-4 py-3 sm:px-5   ">
           {log.length === 0 ? (
             <p className="font-mono text-xs text-muted-foreground/60">
               $ waiting for events — upload a file to see it here…
@@ -481,7 +485,7 @@ export default function PipelineMonitor({ initialJobs }: { initialJobs: Pipeline
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="flex items-baseline gap-2.5 font-mono text-[11px] leading-relaxed sm:text-xs"
+                    className="flex items-baseline gap-2.5 font-mono text-[11px] leading-relaxed sm:text-xs  "
                   >
                     <span className="shrink-0 text-muted-foreground/70">
                       {fmtClock(entry.time)}
@@ -500,20 +504,20 @@ export default function PipelineMonitor({ initialJobs }: { initialJobs: Pipeline
 
       {/* jobs */}
       {jobs.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-primary/30 bg-card/40 px-6 py-16 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-border bg-background/80 text-primary">
+        <div className="mt-8 rounded-2xl border border-dashed border-primary/30 bg-card/40 px-6 py-16 text-center   ">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-border bg-background/80 text-primary   ">
             <UploadSimple weight="duotone" className="size-6" />
           </div>
           <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight">
             Your pipeline is quiet
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground   ">
             Upload a file and watch it move through the real pipeline — every
             stage will show up right here.
           </p>
           <Link
             href="/project"
-            className="group mt-7 inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_35%,transparent),0_12px_32px_-12px_color-mix(in_oklch,var(--primary)_75%,transparent)] transition-all duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="group mt-7 inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_35%,transparent),0_12px_32px_-12px_color-mix(in_oklch,var(--primary)_75%,transparent)] transition-all duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none "
           >
             Upload your first file
             <ArrowRight
@@ -523,8 +527,8 @@ export default function PipelineMonitor({ initialJobs }: { initialJobs: Pipeline
           </Link>
         </div>
       ) : (
-        <div className="mt-8 space-y-4">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+        <div className="mt-8 space-y-4   ">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground   ">
             <ArrowClockwise className={cn("size-3.5", online && "animate-relay-blink text-primary")} />
             monitoring {jobs.length} job{jobs.length === 1 ? "" : "s"}
           </div>

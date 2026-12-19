@@ -28,7 +28,7 @@ function CountUp({
   }, [inView, to, duration]);
 
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref} className="tabular-nums  ">
       {value}
       {suffix}
     </span>
@@ -44,22 +44,22 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="relative mx-auto max-w-6xl px-4 sm:px-6   ">
       <Reveal>
-        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-card/60 backdrop-blur-sm lg:grid-cols-4">
+        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-card/60 backdrop-blur-sm lg:grid-cols-4  ">
           {stats.map((stat, i) => (
             <div
               key={stat.label}
               className={
-                "flex flex-col items-center gap-1.5 px-4 py-8 text-center sm:py-10 " +
-                (i > 0 ? "border-t border-border lg:border-t-0 lg:border-l" : "") +
-                (i === 2 ? "border-t border-border lg:border-t-0" : "")
+                "flex flex-col items-center gap-1.5 px-4 py-8 text-center sm:py-10  " +
+                (i > 0 ? " border-t border-border lg:border-t-0 lg:border-l" : "") +
+                (i === 2 ? " border-t border-border lg:border-t-0" : "")
               }
             >
-              <dd className="bg-gradient-to-b from-primary to-[#FFB45C] bg-clip-text font-display text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">
+              <dd className="bg-gradient-to-b from-primary to-emerald-400 bg-clip-text font-display text-4xl font-semibold tracking-tight text-transparent sm:text-5xl  ">
                 <CountUp to={stat.to} suffix={stat.suffix} />
               </dd>
-              <dt className="text-center font-mono text-[11px] tracking-wide text-muted-foreground uppercase sm:text-xs">
+              <dt className="text-center font-mono text-[11px] tracking-wide text-muted-foreground uppercase sm:text-xs  ">
                 {stat.label}
               </dt>
             </div>

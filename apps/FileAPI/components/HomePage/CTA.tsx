@@ -58,7 +58,7 @@ export default function CTA() {
 
           <h2 className="mx-auto max-w-2xl font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.08]">
             Ready to see a file{" "}
-            <span className="bg-gradient-to-r from-primary to-[#FFB45C] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
               move?
             </span>
           </h2>
@@ -72,7 +72,7 @@ export default function CTA() {
               <button
                 onClick={handleStart}
                 disabled={isRegistering}
-                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_35%,transparent),0_12px_32px_-12px_color-mix(in_oklch,var(--primary)_75%,transparent)] transition-all duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-70 sm:w-auto"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_35%,transparent),0_12px_32px_-12px_color-mix(in_oklch,var(--primary)_75%,transparent)] transition-all duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-70 sm:w-auto "
               >
                 {isRegistering ? (
                   <>
@@ -92,11 +92,7 @@ export default function CTA() {
             ) : (
               <SignUpButton mode="modal">
                 <button className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-8 text-base font-semibold text-primary-foreground shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_35%,transparent),0_12px_32px_-12px_color-mix(in_oklch,var(--primary)_75%,transparent)] transition-all duration-200 hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:w-auto">
-                  Start watching
-                  <ArrowRight
-                    weight="bold"
-                    className="size-5 transition-transform duration-200 group-hover:translate-x-1"
-                  />
+                  Start watching <ArrowRight weight="bold" className="size-5 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
               </SignUpButton>
             )}

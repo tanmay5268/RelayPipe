@@ -28,7 +28,7 @@ const features = [
     icon: Files,
     title: "Files you already use",
     body: "JPEG, PNG, WEBP, and PDF — up to 50 MB each. Drop in what you have; the pipeline handles the rest.",
-    accent: "text-[#FFB45C]",
+    accent: "text-emerald-400",
   },
   {
     icon: ListChecks,
@@ -52,7 +52,7 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="features" className="relative scroll-mt-24 border-y border-border bg-card/40 py-24 sm:py-28">
+    <section id="features" className="relative scroll-mt-24 border-y border-border bg-card/40 py-24 sm:py-28   ">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 [background-image:radial-gradient(color-mix(in_oklch,var(--foreground)_5%,transparent)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]"
@@ -63,7 +63,7 @@ export default function Features() {
           title={
             <>
               Everything you need to{" "}
-              <span className="bg-gradient-to-r from-primary to-[#FFB45C] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
                 see your files through.
               </span>
             </>
@@ -74,7 +74,9 @@ export default function Features() {
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, i) => (
             <Reveal key={feature.title} delay={(i % 3) * 0.08}>
-              <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-background/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-20px_color-mix(in_oklch,var(--primary)_30%,transparent)]">
+              <div
+                className="group relative h-full overflow-hidden rounded-2xl border border-border bg-background/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_50px_-20px_color-mix(in_oklch,var(--primary)_30%,transparent)]  "
+              >
                 <div
                   aria-hidden
                   className={cn(
@@ -83,7 +85,7 @@ export default function Features() {
                 />
                 <div
                   className={cn(
-                    "flex size-10 items-center justify-center rounded-lg border border-border bg-muted/40 transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/10",
+                    "flex size-10 items-center justify-center rounded-lg border border-border bg-muted/40 transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/10  ",
                     feature.accent,
                   )}
                 >

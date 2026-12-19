@@ -7,6 +7,10 @@ import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, FileImage, FilePdf, Queue, UploadSimple } from "@phosphor-icons/react";
 import { registerUser } from "@/actions";
 import { useToast } from "@/components/ui/toast-context";
+import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
+import { CircleNotch } from "@phosphor-icons/react";
+import { SectionHeading } from "@/components/HomePage/Reveal";
 
 function StartButton({ className = "" }: { className?: string }) {
   const { isSignedIn } = useAuth();
@@ -26,11 +30,40 @@ function StartButton({ className = "" }: { className?: string }) {
     }
   };
 
-  const children = <>{busy ? "Setting up…" : "Try RelayPipe"}<ArrowRight size={17} weight="bold" aria-hidden="true" /></>;
+  const buttonChildren = (
+    <>
+      {busy ? "Setting up…" : "Try RelayPipe"}
+      <ArrowRight size={17} weight="bold" aria-hidden="true" />
+    </>
+  );
+  const disabledChildren = (
+    <>
+      {busy ? (
+        <>
+          <CircleNotch weight="bold" className="size-5 animate-spin" />
+          Setting things up…
+        </>
+      ) : (
+        <>
+          Upload a file
+          <ArrowRight weight="bold" className="size-5 transition-transform duration-200 group-hover:translate-x-1" />
+        </>
+      )}
+    </>
+  );
+
   return isSignedIn ? (
-    <button className={`rp-button ${className}`} onClick={start} disabled={busy}>{children}</button>
+    <button className={cn(
+      "rp-button",
+      "inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 text-base font-semibold text-primary-foreground shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_35%,transparent),0_12px_32px_-12px_color-mix(in_oklch,var(--primary)_75%,transparent)] transition-all duration-200 hover:bg-primary/90 hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_50%,transparent),0_16px_40px_-12px_color-mix(in_oklch,var(--primary)_90%,transparent)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-70 sm:w-auto",
+    )} onClick={start} disabled={busy}>{buttonChildren}</button>
   ) : (
-    <SignUpButton mode="modal"><button className={`rp-button ${className}`}>{children}</button></SignUpButton>
+    <SignUpButton mode="modal">
+      <button className={cn(
+        "rp-button",
+        "inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 text-base font-semibold text-primary-foreground shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_35%,transparent),0_12px_32px_-12px_color-mix(in_oklch,var(--primary)_75%,transparent)] transition-all duration-200 hover:bg-primary/90 hover:shadow-[0_0_0_1px_color-mix(in_oklch,var(--primary)_50%,transparent),0_16px_40px_-12px_color-mix(in_oklch,var(--primary)_90%,transparent)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:w-auto",
+      )}>Start watching <ArrowRight weight="bold" className="size-5 transition-transform duration-200 group-hover:translate-x-1" /></button>
+    </SignUpButton>
   );
 }
 
@@ -76,6 +109,7 @@ function PipelinePreview() {
 
 export default function Home() {
   const { isSignedIn } = useAuth();
+  const [isRegistering, setIsRegistering] = useState(false);
 
   return (
     <div className="relay-home">
@@ -105,7 +139,11 @@ export default function Home() {
         </section>
 
         <section className="content-section pipeline-section" id="pipeline">
-          <div className="section-heading"><p className="section-kicker">One upload, three stages</p><h2>The file’s path stays visible.</h2><p>RelayPipe keeps each job’s status attached to the work, from queue to delivered output.</p></div>
+          <div className="section-heading">
+            <p className="section-kicker">One upload, three stages</p>
+            <h2>The file's path stays visible.</h2>
+            <p>RelayPipe keeps each job's status attached to the work, from queue to delivered output.</p>
+          </div>
           <div className="stage-list">
             <article className="stage-item"><span className="stage-number">01</span><div><h3>Queued</h3><p>The upload is registered and waits for a worker.</p></div><span className="stage-state">Waiting for a worker</span></article>
             <article className="stage-item"><span className="stage-number">02</span><div><h3>Processing</h3><p>A worker picks up the job and processes the file.</p></div><span className="stage-state">Worker running</span></article>
@@ -114,25 +152,135 @@ export default function Home() {
         </section>
 
         <section className="content-section feature-section" id="features">
-          <div className="section-heading"><p className="section-kicker">Built into the flow</p><h2>File jobs, with their state attached.</h2><p>Use the workspace to upload by hand, or call the same pipeline over HTTP.</p></div>
+          <div className="section-heading">
+            <p className="section-kicker">Built into the flow</p>
+            <h2>File jobs, with their state attached.</h2>
+            <p>Use the workspace to upload by hand, or call the same pipeline over HTTP.</p>
+          </div>
           <div className="feature-grid">
-            <article className="feature-item"><span className="feature-index">01 / Upload</span><h3>Four accepted formats</h3><p>Send JPEG, PNG, WEBP or PDF files up to 50 MB.</p></article>
-            <article className="feature-item"><span className="feature-index">02 / Track</span><h3>See each job status</h3><p>Follow pending, queued, processing, delivered and failed jobs in the pipeline view.</p></article>
-            <article className="feature-item"><span className="feature-index">03 / Retry</span><h3>Read a failure and retry</h3><p>When a job fails, its status and error are available with the job details.</p></article>
+            <article className="feature-item">
+              <SectionHeading
+                eyebrow="Features"
+                title={
+                  <>
+                    Everything you need to{" "}
+                    <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
+                      see your files through.
+                    </span>
+                  </>
+                }
+                description="A pipeline that shows its work — built on the pieces real file systems are made of."
+              />
+            </article>
+            <article className="feature-item">
+              <SectionHeading
+                eyebrow="Features"
+                title={
+                  <>
+                    Real infrastructure{" "}
+                    <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
+                      .
+                    </span>
+                  </>
+                }
+                description="Files are stored in S3, jobs run through a Redis queue, and workers process them. This is the real thing, not a simulation."
+              />
+            </article>
+            <article className="feature-item">
+              <SectionHeading
+                eyebrow="Features"
+                title={
+                  <>
+                    Files you already use{" "}
+                    <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
+                      .
+                    </span>
+                  </>
+                }
+                description="JPEG, PNG, WEBP, and PDF — up to 50 MB each. Drop in what you have; the pipeline handles the rest."
+              />
+            </article>
+            <article className="feature-item">
+              <SectionHeading
+                eyebrow="Features"
+                title={
+                  <>
+                    Progress you can trust{" "}
+                    <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
+                      .
+                    </span>
+                  </>
+                }
+                description="Every step reports its status. If something fails, it tells you exactly what went wrong and lets you retry."
+              />
+            </article>
+            <article className="feature-item">
+              <SectionHeading
+                eyebrow="Features"
+                title={
+                  <>
+                    REST API + playground{" "}
+                    <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
+                      .
+                    </span>
+                  </>
+                }
+                description="Drive the pipeline programmatically through the interactive docs — init, upload, and track jobs with plain HTTP."
+              />
+            </article>
+            <article className="feature-item">
+              <SectionHeading
+                eyebrow="Features"
+                title={
+                  <>
+                    Auth built in{" "}
+                    <span className="bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">
+                      .
+                    </span>
+                  </>
+                }
+                description="Sign in with your account and every job is tracked to you. Your uploads, your pipeline, your history."
+              />
+            </article>
           </div>
         </section>
 
         <section className="api-section" id="api">
-          <div className="api-copy"><p className="section-kicker">For application code</p><h2>Send files through the API.</h2><p>Initialize a job, upload to its signed S3 URL, then submit the upload to the pipeline. The interactive API reference lists the available procedures.</p><Link href="/api" className="text-link">Open the API reference <ArrowUpRight size={16} /></Link></div>
-          <div className="api-flow" aria-label="API upload sequence"><div><span>01</span><strong>Initialize job</strong><code>relaypipe.fileinit</code></div><ArrowRight size={16} /><div><span>02</span><strong>Upload file</strong><code>Signed S3 URL</code></div><ArrowRight size={16} /><div><span>03</span><strong>Submit job</strong><code>relaypipe.fileupload</code></div></div>
+          <div className="api-copy">
+            <p className="section-kicker">For application code</p>
+            <h2>Send files through the API.</h2>
+            <p>Initialize a job, upload to its signed S3 URL, then submit the upload to the pipeline. The interactive API reference lists the available procedures.</p>
+            <Link href="/api" className="text-link">Open the API reference <ArrowUpRight size={16} /></Link>
+          </div>
+          <div className="api-flow" aria-label="API upload sequence">
+            <div><span>01</span><strong>Initialize job</strong><code>relaypipe.fileinit</code></div>
+            <ArrowRight size={16} />
+            <div><span>02</span><strong>Upload file</strong><code>Signed S3 URL</code></div>
+            <ArrowRight size={16} />
+            <div><span>03</span><strong>Submit job</strong><code>relaypipe.fileupload</code></div>
+          </div>
         </section>
 
         <section className="closing-section">
-          <div className="closing-copy"><p className="section-kicker">RelayPipe</p><h2>Put a file through the pipeline.</h2><p>Start with an upload in the workspace or connect through the API reference.</p><div className="hero-actions"><StartButton /><Link className="text-link" href="/api">Read the API docs <ArrowUpRight size={16} /></Link></div></div>
+          <div className="closing-copy">
+            <p className="section-kicker">RelayPipe</p>
+            <h2>Put a file through the pipeline.</h2>
+            <p>Start with an upload in the workspace or connect through the API reference.</p>
+            <div className="hero-actions"><StartButton /><Link className="text-link" href="/api">Read the API docs <ArrowUpRight size={16} /></Link></div>
+          </div>
           <div className="closing-mark" aria-hidden="true"><span className="brand-mark brand-mark-large"><span /></span></div>
         </section>
       </main>
-      <footer className="site-footer"><a href="#top" className="wordmark"><span className="brand-mark" aria-hidden="true"><span /></span>RelayPipe</a><span>File processing for apps</span><nav aria-label="Footer navigation"><a href="#pipeline">Pipeline</a><a href="#features">Features</a><Link href="/api">API reference</Link></nav><span className="copyright">© {new Date().getFullYear()} RelayPipe</span></footer>
+      <footer className="site-footer">
+        <a href="#top" className="wordmark"><span className="brand-mark" aria-hidden="true"><span /></span>RelayPipe</a>
+        <span>File processing for apps</span>
+        <nav aria-label="Footer navigation">
+          <a href="#pipeline">Pipeline</a>
+          <a href="#features">Features</a>
+          <Link href="/api">API reference</Link>
+        </nav>
+        <span className="copyright">© {new Date().getFullYear()} RelayPipe — every file tells its own story</span>
+      </footer>
     </div>
   );
 }
